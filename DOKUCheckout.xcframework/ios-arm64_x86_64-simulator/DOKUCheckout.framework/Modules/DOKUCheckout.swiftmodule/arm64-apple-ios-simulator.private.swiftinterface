@@ -1,0 +1,1276 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.9.2 (swiftlang-5.9.2.2.56 clang-1500.1.0.2.5)
+// swift-module-flags: -target arm64-apple-ios17.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -module-name DOKUCheckout
+// swift-module-flags-ignorable: -enable-bare-slash-regex
+import CoreImage.CIFilterBuiltins
+import Combine
+import CoreImage
+import CoreText
+import CryptoKit
+import DeveloperToolsSupport
+import Dispatch
+import Foundation
+import ImageIO
+import MobileCoreServices
+import Photos
+import PhotosUI
+import SQLite3
+import Security
+import Swift
+import SwiftUI
+import SystemConfiguration
+import UIKit
+import UniformTypeIdentifiers
+import WebKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public protocol ConvenienceStoreDetailPresenterProtocol {
+  var view: any DOKUCheckout.ConvenienceStoreDetailViewProtocol { get set }
+  var router: any DOKUCheckout.ConvenienceStoreDetailRouterProtocol { get set }
+  var bankResponse: DOKUCheckout.PaymentProcessResponse? { get set }
+  var selectedStore: Swift.String? { get set }
+  var image: Swift.String? { get set }
+  var amount: Swift.Int? { get set }
+  func showHowToPay()
+  func goBack()
+  func showConfirmationBottomSheet()
+}
+public class ConvenienceStoreDetailPresenter : DOKUCheckout.ConvenienceStoreDetailPresenterProtocol {
+  public var router: any DOKUCheckout.ConvenienceStoreDetailRouterProtocol
+  public var view: any DOKUCheckout.ConvenienceStoreDetailViewProtocol
+  public var bankResponse: DOKUCheckout.PaymentProcessResponse?
+  public var selectedStore: Swift.String?
+  public var image: Swift.String?
+  public var amount: Swift.Int?
+  public init(router: any DOKUCheckout.ConvenienceStoreDetailRouterProtocol, view: any DOKUCheckout.ConvenienceStoreDetailViewProtocol, response: DOKUCheckout.PaymentProcessResponse, selectedStore: Swift.String, image: Swift.String, amount: Swift.Int)
+  public func showHowToPay()
+  public func goBack()
+  public func showConfirmationBottomSheet()
+  public func handleActionChange()
+  public func handleNoAction()
+  @objc deinit
+}
+public struct PaymentResponseCard : Swift.Decodable {
+  public let url: Swift.String?
+  public let error: DOKUCheckout.PaymentErrorResponse?
+  public var isSuccess: Swift.Bool {
+    get
+  }
+  public var errorMessage: Swift.String? {
+    get
+  }
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentErrorResponse : Swift.Decodable {
+  public let message: Swift.String
+  public init(from decoder: any Swift.Decoder) throws
+}
+final public class CardFormPresenter : Foundation.ObservableObject {
+  @Combine.Published @_projectedValueProperty($cardNumber) final public var cardNumber: Swift.String {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $cardNumber: Combine.Published<Swift.String>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($expiryDate) final public var expiryDate: Swift.String {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $expiryDate: Combine.Published<Swift.String>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($cvv) final public var cvv: Swift.String {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $cvv: Combine.Published<Swift.String>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($cardNumberError) final public var cardNumberError: Swift.String? {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $cardNumberError: Combine.Published<Swift.String?>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($expiryError) final public var expiryError: Swift.String? {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $expiryError: Combine.Published<Swift.String?>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($cvvError) final public var cvvError: Swift.String? {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $cvvError: Combine.Published<Swift.String?>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($selectedInstallmentTenor) final public var selectedInstallmentTenor: Swift.Int? {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  final public var $selectedInstallmentTenor: Combine.Published<Swift.Int?>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($cardBINResponse) final public var cardBINResponse: DOKUCheckout.BINInfoResponse? {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+  }
+  final public var $cardBINResponse: Combine.Published<DOKUCheckout.BINInfoResponse?>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public init(onGetBIN: @escaping (Swift.String) -> Swift.Void, onShowGeneralInformation: @escaping (Swift.String, Swift.String, Swift.String) -> Swift.Void)
+  final public func onCardNumberChanged(_ value: Swift.String)
+  final public func onExpiryChanged(_ value: Swift.String)
+  final public func onCVVChanged(_ value: Swift.String)
+  final public func setValueCardForm()
+  @discardableResult
+  final public func validate() -> Swift.Bool
+  final public func showGeneralInfo(title: Swift.String, message: Swift.String, textButton: Swift.String)
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public enum Environment {
+  case sandbox
+  case production
+  public static func == (a: DOKUCheckout.Environment, b: DOKUCheckout.Environment) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public struct SDKConfig {
+  public init(clientId: Swift.String, requestId: Swift.String, requestTimestamp: Swift.String, signatureKey: Swift.String, invoiceNumber: Swift.String, environment: DOKUCheckout.Environment, colorPallete: Swift.String? = nil)
+}
+public protocol ConvenienceStoreHowToPayViewProtocol {
+}
+public protocol CheckoutInformationReminderViewProtocol {
+}
+public struct CheckoutInformationReminderView : DOKUCheckout.CheckoutInformationReminderViewProtocol, SwiftUI.View {
+  @_Concurrency.MainActor(unsafe) public var body: some SwiftUI.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s12DOKUCheckout31CheckoutInformationReminderViewV4bodyQrvp", 0) __
+}
+public protocol BankTransferRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class BankTransferRouter : Foundation.ObservableObject, DOKUCheckout.BankTransferRouterProtocol {
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class CardListPresenter : Foundation.ObservableObject {
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public struct PaymentRequestCard : Swift.Codable {
+  public init(token_id: Swift.String, request_id: Swift.String, client_id: Swift.String, data: Swift.String, channel_id: Swift.String, retry_payment: Swift.Bool, installment: DOKUCheckout.InstallmentRequest? = nil)
+  public var token_id: Swift.String
+  public var request_id: Swift.String
+  public var client_id: Swift.String
+  public var data: Swift.String
+  public var channel_id: Swift.String
+  public var retry_payment: Swift.Bool
+  public var installment: DOKUCheckout.InstallmentRequest?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct InstallmentRequest : Swift.Codable {
+  public init(id: Swift.Int, tenor: Swift.Int)
+  public var id: Swift.Int
+  public var tenor: Swift.Int
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public class InformationBottomsheetPresenter {
+  public var view: (any DOKUCheckout.InformationBottomsheetViewProtocol)?
+  public var router: (any DOKUCheckout.InformationBottomsheetRouterProtocol)?
+  public var onActionButton: (() -> Swift.Void)?
+  public init(view: (any DOKUCheckout.InformationBottomsheetViewProtocol)?, router: (any DOKUCheckout.InformationBottomsheetRouterProtocol)?, onActionButton: (() -> Swift.Void)? = nil)
+  public func handleActionButton()
+  @objc deinit
+}
+public protocol EWalletDetailWebViewPresenterProtocol {
+  var view: any DOKUCheckout.EWalletDetailWebViewProtocol { get set }
+  var router: any DOKUCheckout.EWalletDetailWebViewRouterProtocol { get set }
+  var urlWeb: Swift.String? { get set }
+  var state: DOKUCheckout.EwalletDetailState { get set }
+  func handleNavigatedUrl(_ urlString: Swift.String)
+}
+public class EWalletDetailWebViewPresenter : DOKUCheckout.EWalletDetailWebViewPresenterProtocol {
+  public var router: any DOKUCheckout.EWalletDetailWebViewRouterProtocol
+  public var view: any DOKUCheckout.EWalletDetailWebViewProtocol
+  public var urlWeb: Swift.String?
+  public var state: DOKUCheckout.EwalletDetailState
+  public init(router: any DOKUCheckout.EWalletDetailWebViewRouterProtocol, view: any DOKUCheckout.EWalletDetailWebViewProtocol, urlWeb: Swift.String, state: DOKUCheckout.EwalletDetailState)
+  public func handleNavigatedUrl(_ urlString: Swift.String)
+  @objc deinit
+}
+public enum EwalletDetailState : Swift.Equatable {
+  case loading
+  case inputPhone
+  case showWebView
+  case showContent
+  public func hash(into hasher: inout Swift.Hasher)
+  public static func == (a: DOKUCheckout.EwalletDetailState, b: DOKUCheckout.EwalletDetailState) -> Swift.Bool
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public protocol ConfirmationBottomsheetViewProtocol {
+  var title: Swift.String { get set }
+  var titleButton1: Swift.String { get set }
+  var titleButton2: Swift.String { get set }
+  var message: Swift.String { get set }
+}
+public struct ConfirmationBottomsheetView : DOKUCheckout.ConfirmationBottomsheetViewProtocol, SwiftUI.View {
+  public var titleButton1: Swift.String
+  public var titleButton2: Swift.String
+  public var title: Swift.String
+  public var message: Swift.String
+  @_Concurrency.MainActor(unsafe) public var body: some SwiftUI.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s12DOKUCheckout27ConfirmationBottomsheetViewV4bodyQrvp", 0) __
+}
+public struct LineItemResponse : Swift.Codable, Swift.Identifiable {
+  public let id: Swift.String?
+  public let name: Swift.String
+  public let quantity: Swift.Int
+  public let price: Swift.String
+  public let sku: Swift.String?
+  public let category: Swift.String?
+  public let url: Swift.String?
+  public let image_url: Swift.String?
+  public let type: Swift.String?
+  public var identifier: Swift.String {
+    get
+  }
+  public typealias ID = Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct OrderResponse : Swift.Codable {
+  public let amount: Swift.String
+  public let invoice_number: Swift.String
+  public let currency: Swift.String
+  public let session_id: Swift.String
+  public let line_items: [DOKUCheckout.LineItemResponse]?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentResponse : Swift.Codable {
+  public let payment_method_types: [Swift.String]
+  public let payment_due_date: Swift.Int
+  public let token_id: Swift.String
+  public let url: Swift.String
+  public let expired_date: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ResponseData : Swift.Codable {
+  public let order: DOKUCheckout.OrderResponse
+  public let payment: DOKUCheckout.PaymentResponse
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CheckoutResponse : Swift.Codable {
+  public let message: [Swift.String]
+  public let response: DOKUCheckout.ResponseData
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public class ConvenienceStoreHowToPayPresenter {
+  public init(view: (any DOKUCheckout.ConvenienceStoreHowToPayViewProtocol)?, router: (any DOKUCheckout.ConvenienceStoreHowToPayRouterProtocol)?, response: DOKUCheckout.PaymentProcessResponse?)
+  @objc deinit
+}
+public struct PaymentRequestEwallet : Swift.Codable {
+  public init(token_id: Swift.String, callback_url: Swift.String? = nil, customer_phone: Swift.String? = nil, retry_payment: Swift.Bool? = nil, acquirer_name: Swift.String? = nil, doku_id: Swift.String? = nil)
+  public var token_id: Swift.String
+  public var callback_url: Swift.String?
+  public var customer_phone: Swift.String?
+  public var retry_payment: Swift.Bool?
+  public var acquirer_name: Swift.String?
+  public var doku_id: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol CheckoutInformationRouterProtocol {
+  func showAmountDetail(request: DOKUCheckout.CheckoutRequest)
+  func showCheckoutReminder()
+}
+public struct PaymentResponseEwallet : Swift.Codable {
+  public let status: Swift.String?
+  public let invoice_number: Swift.String?
+  public let amount: Swift.Double?
+  public let redirect_url_http: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol CardFormRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class CardFormRouter : DOKUCheckout.CardFormRouterProtocol {
+  @objc deinit
+}
+public struct PaymentRequest : Swift.Codable {
+  public init(token_id: Swift.String, bank: Swift.String)
+  public let token_id: Swift.String
+  public let bank: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public class DOKUCheckout {
+  public var config: DOKUCheckout.SDKConfig
+  public init(config: DOKUCheckout.SDKConfig)
+  public func presentCheckout(request: DOKUCheckout.CheckoutRequest)
+  public func startCheckout(request: DOKUCheckout.CheckoutRequest, isExistingOrder: Swift.Bool, tokenId: Swift.String = "", requestTimestamp: Swift.String)
+  @objc deinit
+}
+public protocol AmountDetailViewProtocol {
+}
+public struct DCAmountDetailView : DOKUCheckout.AmountDetailViewProtocol, SwiftUI.View {
+  @_Concurrency.MainActor(unsafe) public var body: some SwiftUI.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s12DOKUCheckout18DCAmountDetailViewV4bodyQrvp", 0) __
+}
+public protocol CheckPaymentStatusViewProtocol {
+}
+
+public protocol BankTransferHowToPayViewProtocol {
+}
+public struct CardListEncryptRequest : Swift.Codable {
+  public init(token_id: Swift.String, expiry: Swift.String, save: Swift.Bool)
+  public var token_id: Swift.String
+  public var expiry: Swift.String
+  public var save: Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ShowPaymentMethodResponse : Swift.Codable {
+  public let client_id: Swift.String?
+  public let customer_id: Swift.String?
+  public let customer_name: Swift.String?
+  public let customer_email: Swift.String?
+  public let customer_phone: Swift.String?
+  public let customer_address: Swift.String?
+  public let customer_area_code: Swift.String?
+  public let currency: Swift.String?
+  public let amount: Swift.Int?
+  public let invoice_number: Swift.String?
+  public let payment_method_type: [DOKUCheckout.PaymentMethodType]?
+  public let abandoned_cart_recovery: DOKUCheckout.AbandonedCartRecovery?
+  public let sorting_status: Swift.Bool?
+  public let callback_url: Swift.String?
+  public let token_id: Swift.String?
+  public let status: Swift.String?
+  public let order_items: [DOKUCheckout.OrderItem]?
+  public let timeout: Swift.String?
+  public let client_name: Swift.String?
+  public let tracking_id_doku: Swift.String?
+  public let tracking_id_merchant: Swift.String?
+  public let tracking_property_name: Swift.String?
+  public let color_configuration: DOKUCheckout.ColorConfiguration?
+  public let language: Swift.String?
+  public let auto_redirect: Swift.Bool?
+  public let disable_retry_payment: Swift.Bool?
+  public let close_redirect_url: Swift.String?
+  public let request_id: Swift.String?
+  public let is_cc_h2h: Swift.Bool?
+  public let recurring: DOKUCheckout.Recurring?
+  public let data_promo: DOKUCheckout.DataPromo?
+  public let disclaimer: DOKUCheckout.Disclaimer?
+  public let hide_expiry_time: Swift.Bool?
+  public let allow_save: Swift.Bool?
+  public let name_on_card: Swift.Bool?
+  public let show_installment: Swift.Bool?
+  public let brand: [DOKUCheckout.Brand]?
+  public let collect_customer: DOKUCheckout.CollectCustomer?
+  public let channel_selected: [Swift.String]?
+  public let last_used_payment_channel: DOKUCheckout.LastUsedPaymentChannel?
+  public let business_country: Swift.String?
+  public let transaction_status: Swift.String?
+  public let state: Swift.String?
+  public let type: Swift.String?
+  public let business: DOKUCheckout.Business?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentMethodType : Swift.Codable {
+  public let channel_category_sequence: Swift.Int?
+  public let category_name: Swift.String?
+  public let detail: [DOKUCheckout.PaymentDetail]?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentDetail : Swift.Codable {
+  public let payment_channel_id: Swift.String?
+  public let name: Swift.String?
+  public let status: Swift.String?
+  public let channel_sequence: Swift.Int?
+  public let enable_payment: [Swift.String]?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct AbandonedCartRecovery : Swift.Codable {
+  public let max_retry_count: Swift.Int?
+  public let abandoned_retry_count: Swift.Int?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct OrderItem : Swift.Codable {
+  public let name: Swift.String?
+  public let quantity: Swift.Int?
+  public let price: Swift.String?
+  public let sku: Swift.String?
+  public let category: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct ColorConfiguration : Swift.Codable {
+  public let main_page_background: Swift.String?
+  public let header_font: Swift.String?
+  public let header_background: Swift.String?
+  public let countdown_font: Swift.String?
+  public let countdown_background: Swift.String?
+  public let footer_font: Swift.String?
+  public let card_title_font: Swift.String?
+  public let card_primary_font: Swift.String?
+  public let card_secondary_font: Swift.String?
+  public let icon: Swift.String?
+  public let button_font: Swift.String?
+  public let button_background: Swift.String?
+  public let card_background_color: Swift.String?
+  public let footer_background: Swift.String?
+  public let amount_to_pay: Swift.String?
+  public let logo: Swift.String?
+  public let color_type: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Recurring : Swift.Codable {
+  public let billing: DOKUCheckout.Billing?
+  public let iteration: DOKUCheckout.Iteration?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Billing : Swift.Codable {
+  public let number: Swift.String?
+  public let type: Swift.String?
+  public let description: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Iteration : Swift.Codable {
+  public let type: Swift.String?
+  public let start_date: Swift.String?
+  public let end_date: Swift.String?
+  public let schedule: DOKUCheckout.Schedule?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Schedule : Swift.Codable {
+  public let days_of_week: [Swift.String]?
+  public let days_of_month: [Swift.Int]?
+  public let months: [Swift.Int]?
+  public let custom: [Swift.String]?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct DataPromo : Swift.Codable {
+  public let amount_discount: Swift.Int?
+  public let amount_paid: Swift.Int?
+  public let promo_channel_selected: Swift.String?
+  public let promo_channel_applied: [Swift.String]?
+  public let code: Swift.String?
+  public let is_merchant_promo_code: Swift.Bool?
+  public let is_merchant_promo_code_valid: Swift.Bool?
+  public let is_promo_expired: Swift.Bool?
+  public let type: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Disclaimer : Swift.Codable {
+  public let en: Swift.String?
+  public let id: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Brand : Swift.Codable {
+  public let name: Swift.String?
+  public let image_url: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CollectCustomer : Swift.Codable {
+  public let name: Swift.Bool?
+  public let phone: Swift.Bool?
+  public let email: Swift.Bool?
+  public let address: Swift.Bool?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct LastUsedPaymentChannel : Swift.Codable {
+  public let category_name: Swift.String?
+  public let enabled: Swift.Bool?
+  public let detail: DOKUCheckout.PaymentChannelDetail?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentChannelDetail : Swift.Codable {
+  public let payment_channel_id: Swift.String?
+  public let payment_code: Swift.String?
+  public let status: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Business : Swift.Codable {
+  public let id: Swift.String?
+  public let name: Swift.String?
+  public let email: Swift.String?
+  public let phone_no: Swift.String?
+  public let license_id: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol ConvenienceStoreHowToPayRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class ConvenienceStoreHowToPayRouter : DOKUCheckout.ConvenienceStoreHowToPayRouterProtocol {
+  @objc deinit
+}
+public enum EWalletAcquirerEnum : Swift.String {
+  case ovo
+  case doku
+  case shopeePay
+  case dana
+  case iSaku
+  case linkAja
+  case unknown
+  public init(raw: Swift.String?)
+  public var displayName: Swift.String {
+    get
+  }
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public protocol CheckoutInformationViewProtocol {
+}
+public struct TokenizationSuccessResponse : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct TokenizationCustomer : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct TokenizationCreditCard : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct BINInfoResponse : Swift.Codable {
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol CheckoutRouterProtocol {
+  func bankSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  func navigate(to: (any SwiftUI.View))
+  func successBankTransferView(paymentResponse: DOKUCheckout.PaymentProcessResponse, checkoutPresenter: DOKUCheckout.CheckoutPresenter, va: Swift.String, image: Swift.String, amount: Swift.Int)
+  func successQRISPayment(checkoutPresenter: DOKUCheckout.CheckoutPresenter, response: DOKUCheckout.QRISPaymentResponse)
+  func back()
+  func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  func dismiss()
+  func dismissTwice()
+  func dismissPaymentState(completion: (() -> Swift.Void)?)
+  func convenienceStoreSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  func successConvenienceStoreView(paymentResponse: DOKUCheckout.PaymentProcessResponse, checkoutPresenter: DOKUCheckout.CheckoutPresenter, selectedStore: Swift.String, image: Swift.String, amount: Swift.Int)
+  func eWalletSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  func cardSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter, showCardListResponse: [DOKUCheckout.TokenizationSuccessResponse])
+  func setupComponentEwallet(checkoutPresenter: DOKUCheckout.CheckoutPresenter, selectedWallet: Swift.String, baseUrl: Swift.String)
+  func successShowWebView(url: Swift.String, checkoutPresenter: DOKUCheckout.CheckoutPresenter, state: DOKUCheckout.EwalletDetailState)
+  func showPaymentPendingBottomsheet(checkoutPresenter: DOKUCheckout.CheckoutPresenter, requestTimestamp: Swift.String?)
+  func showWaitingPaymentBottomsheet(actionButton: (() -> Swift.Void)?)
+  func showPaymentSuccessBottomsheet(checkoutPresenter: DOKUCheckout.CheckoutPresenter)
+  func showPaymentExpiredBottomsheet(checkoutPresenter: DOKUCheckout.CheckoutPresenter, requestTimestamp: Swift.String?)
+  func showPaymentFailedBottomsheet(checkoutPresenter: DOKUCheckout.CheckoutPresenter, requestTimestamp: Swift.String?)
+  func showFormCard(checkoutPresenter: DOKUCheckout.CheckoutPresenter)
+  func showGeneralMessageInformation(title: Swift.String, message: Swift.String, textButton: Swift.String)
+}
+@_hasMissingDesignatedInitializers public class CheckoutRouter : Foundation.ObservableObject, DOKUCheckout.CheckoutRouterProtocol {
+  public func bankSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  public func back()
+  public func navigate(to: (any SwiftUI.View))
+  public func successBankTransferView(paymentResponse: DOKUCheckout.PaymentProcessResponse, checkoutPresenter: DOKUCheckout.CheckoutPresenter, va: Swift.String, image: Swift.String, amount: Swift.Int)
+  public func successQRISPayment(checkoutPresenter: DOKUCheckout.CheckoutPresenter, response: DOKUCheckout.QRISPaymentResponse)
+  public func dismiss()
+  public func dismissTwice()
+  public func dismissPaymentState(completion: (() -> Swift.Void)? = nil)
+  public func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  public func convenienceStoreSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  public func eWalletSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  public func cardSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter, showCardListResponse: [DOKUCheckout.TokenizationSuccessResponse])
+  public func showFormCard(checkoutPresenter: DOKUCheckout.CheckoutPresenter)
+  public func setupComponentEwallet(checkoutPresenter: DOKUCheckout.CheckoutPresenter, selectedWallet: Swift.String, baseUrl: Swift.String)
+  public func successConvenienceStoreView(paymentResponse: DOKUCheckout.PaymentProcessResponse, checkoutPresenter: DOKUCheckout.CheckoutPresenter, selectedStore: Swift.String, image: Swift.String, amount: Swift.Int)
+  public func successShowWebView(url: Swift.String, checkoutPresenter: DOKUCheckout.CheckoutPresenter, state: DOKUCheckout.EwalletDetailState)
+  public func showPaymentPendingBottomsheet(checkoutPresenter: DOKUCheckout.CheckoutPresenter, requestTimestamp: Swift.String?)
+  public func showWaitingPaymentBottomsheet(actionButton: (() -> Swift.Void)?)
+  public func showGeneralMessageInformation(title: Swift.String, message: Swift.String, textButton: Swift.String)
+  public func showPaymentExpiredBottomsheet(checkoutPresenter: DOKUCheckout.CheckoutPresenter, requestTimestamp: Swift.String?)
+  public func showPaymentFailedBottomsheet(checkoutPresenter: DOKUCheckout.CheckoutPresenter, requestTimestamp: Swift.String?)
+  public func showPaymentSuccessBottomsheet(checkoutPresenter: DOKUCheckout.CheckoutPresenter)
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public struct QRISPaymentResponse : Swift.Codable {
+  public let qrCode: Swift.String?
+  public let nmid: Swift.String?
+  public let systrace: Swift.Int?
+  public let accessToken: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol InformationBottomsheetViewProtocol {
+  var title: Swift.String { get set }
+  var message: Swift.String { get set }
+  var textButton: Swift.String { get set }
+}
+
+public class PaymentFailedPresenter {
+  public var view: (any DOKUCheckout.PaymentFailedViewProtocol)?
+  public var router: (any DOKUCheckout.PaymentFailedRouterProtocol)?
+  public init(view: (any DOKUCheckout.PaymentFailedViewProtocol)?, router: (any DOKUCheckout.PaymentFailedRouterProtocol)?)
+  public func setupExpiredDate(requestTimestamp: Swift.String?)
+  public func showConfirmationBottomSheet()
+  public func handleActionChange()
+  public func handleNoAction()
+  @objc deinit
+}
+public protocol BankTransferViewProtocol {
+}
+
+public enum PaymentStatus : Swift.String, Swift.Decodable {
+  case pending
+  case failed
+  case expired
+  case paid
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public protocol PaymentExpiredRouterProtocol {
+  func dismiss()
+}
+@_hasMissingDesignatedInitializers public class PaymentExpiredRouter : DOKUCheckout.PaymentExpiredRouterProtocol {
+  public func dismiss()
+  @objc deinit
+}
+public protocol BankTransferDetailRouterProtocol {
+  func showHowToPay(response: DOKUCheckout.PaymentProcessResponse)
+  func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  func dismiss()
+}
+@_hasMissingDesignatedInitializers public class BankTransferDetailRouter : DOKUCheckout.BankTransferDetailRouterProtocol {
+  public func showHowToPay(response: DOKUCheckout.PaymentProcessResponse)
+  public func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  public func dismiss()
+  @objc deinit
+}
+public protocol CardFormViewProtocol {
+}
+public protocol ConvenienceStoreDetailRouterProtocol {
+  func showHowToPay(response: DOKUCheckout.PaymentProcessResponse)
+  func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  func dismiss()
+}
+@_hasMissingDesignatedInitializers public class ConvenienceStoreDetailRouter : DOKUCheckout.ConvenienceStoreDetailRouterProtocol {
+  public func showHowToPay(response: DOKUCheckout.PaymentProcessResponse)
+  public func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  public func dismiss()
+  @objc deinit
+}
+public protocol CardListViewProtocol {
+}
+public protocol ConvenienceStoreListInteractorProtocol {
+}
+@_hasMissingDesignatedInitializers public class ConvenienceStoreListInteractor : DOKUCheckout.ConvenienceStoreListInteractorProtocol {
+  @objc deinit
+}
+public class BankTransferHowToPayPresenter {
+  public init(view: (any DOKUCheckout.BankTransferHowToPayViewProtocol)?, router: (any DOKUCheckout.BankTransferHowToPayRouterProtocol)?, response: DOKUCheckout.PaymentProcessResponse?)
+  @objc deinit
+}
+public struct DCLineItems : Swift.Identifiable {
+  public init(name: Swift.String, qty: Swift.Int, price: Swift.Int)
+  public let id: Foundation.UUID
+  public let name: Swift.String
+  public let qty: Swift.Int
+  public let price: Swift.Int
+  public typealias ID = Foundation.UUID
+}
+public enum PaymentMethodEnum : Swift.String {
+  case bankTransfer
+  case qris
+  case convenienceStore
+  case eWallet
+  case card
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public class CheckoutPresenter : Foundation.ObservableObject {
+  @Combine.Published @_projectedValueProperty($requestTimestamp) public var requestTimestamp: Swift.String? {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  public var $requestTimestamp: Combine.Published<Swift.String?>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  public init(interactor: (any DOKUCheckout.CheckoutInteractorProtocol)? = nil, router: (any DOKUCheckout.CheckoutRouterProtocol)? = nil, view: (any DOKUCheckout.CheckoutViewProtocol)? = nil, requestTimestamp: Swift.String? = nil)
+  public func checkoutDidSucceed(response: DOKUCheckout.CheckoutResponse)
+  public func checkoutDidFail(errorMessage: Swift.String)
+  public func showPaymentMethodDidSucceed(response: DOKUCheckout.ShowPaymentMethodResponse)
+  public func setLoading(state: DOKUCheckout.EwalletDetailState)
+  public func showPaymentMethodDidFail(error: any Swift.Error)
+  public func bankSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter)
+  public func getTokenization()
+  public func getBIN(binNumber: Swift.String)
+  public func convenienceStoreSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter)
+  public func eWalletSelection(checkoutPresenter: DOKUCheckout.CheckoutPresenter)
+  public func back()
+  public func showConfirmationBottomSheet()
+  public func handleActionChange()
+  public func handleNoAction()
+  public func checkPaymentStatus(invoiceNumber: Swift.String)
+  public func getTokenizationDidSucceed(showCardListResponse: [DOKUCheckout.TokenizationSuccessResponse])
+  public func showCardForm()
+  public func showGeneralInformation(title: Swift.String, message: Swift.String, textButton: Swift.String)
+  public func getTokenizationDidFail()
+  public func deleteTokenizationDidSucceed(response: DOKUCheckout.CardStatusResponse)
+  public func getBinDidSucced(response: DOKUCheckout.BINInfoResponse)
+  public func getBinDidFail(message: Swift.String)
+  public func deleteTokenizationDidFail()
+  public func deleteTokenization(tokenizationId: Swift.String)
+  public func checkPaymentStatusDidSucceed(status: DOKUCheckout.PaymentStatus, isExistingOrder: Swift.Bool = false, isFromStorage: Swift.Bool)
+  public func checkPaymentStatusDidFail()
+  public func validateInputEwallet() -> Swift.Bool
+  public func setupRedirectToDetailPayment(response: DOKUCheckout.ShowPaymentMethodResponse)
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public protocol PaymentSuccessViewProtocol {
+}
+public protocol PaymentPendingViewProtocol {
+}
+public protocol CardListRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class CardListRouter : DOKUCheckout.CardListRouterProtocol {
+  @objc deinit
+}
+public protocol CheckoutViewProtocol {
+}
+public protocol EWalletDetailRouterProtocol {
+  func dismiss()
+  func showHowToPay(selectedWallet: Swift.String)
+}
+@_hasMissingDesignatedInitializers final public class EWalletDetailRouter : DOKUCheckout.EWalletDetailRouterProtocol {
+  final public func dismiss()
+  final public func showHowToPay(selectedWallet: Swift.String)
+  @objc deinit
+}
+public class EWalletPresenter {
+  public init(view: (any DOKUCheckout.EWalletListViewProtocol)? = nil, router: (any DOKUCheckout.EWalletListRouterProtocol)? = nil, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  @objc deinit
+}
+public protocol QRISRouterProtocol {
+  func showHowToPay()
+  func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  func dismiss()
+}
+@_hasMissingDesignatedInitializers public class QRISRouter : DOKUCheckout.QRISRouterProtocol {
+  public func showHowToPay()
+  public func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  public func dismiss()
+  @objc deinit
+}
+public protocol EWalletListViewProtocol {
+}
+public protocol PaymentPendingRouterProtocol {
+  func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  func dismiss()
+  func dismissPaymentState(completion: (() -> Swift.Void)?)
+}
+@_hasMissingDesignatedInitializers public class PaymentPendingRouter : DOKUCheckout.PaymentPendingRouterProtocol {
+  public func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  public func dismiss()
+  public func dismissPaymentState(completion: (() -> Swift.Void)? = nil)
+  @objc deinit
+}
+public protocol EWalletDetailWebViewRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class EWalletDetailWebViewRouter : DOKUCheckout.EWalletDetailWebViewRouterProtocol {
+  @objc deinit
+}
+public protocol EWalletHowToPayRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class EWalletHowToPayRouter : DOKUCheckout.EWalletHowToPayRouterProtocol {
+  @objc deinit
+}
+public protocol BankTransferDetailPresenterProtocol {
+  var view: any DOKUCheckout.BankTransferDetailViewProtocol { get set }
+  var router: any DOKUCheckout.BankTransferDetailRouterProtocol { get set }
+  var bankResponse: DOKUCheckout.PaymentProcessResponse? { get set }
+  var va: Swift.String? { get set }
+  var image: Swift.String? { get set }
+  var amount: Swift.Int? { get set }
+  func showHowToPay()
+  func showConfirmationBottomSheet()
+  func goBack()
+}
+public class BankTransferDetailPresenter : DOKUCheckout.BankTransferDetailPresenterProtocol {
+  public var router: any DOKUCheckout.BankTransferDetailRouterProtocol
+  public var view: any DOKUCheckout.BankTransferDetailViewProtocol
+  public var bankResponse: DOKUCheckout.PaymentProcessResponse?
+  public var va: Swift.String?
+  public var image: Swift.String?
+  public var amount: Swift.Int?
+  public init(router: any DOKUCheckout.BankTransferDetailRouterProtocol, view: any DOKUCheckout.BankTransferDetailViewProtocol, response: DOKUCheckout.PaymentProcessResponse, va: Swift.String, image: Swift.String, amount: Swift.Int)
+  public func showHowToPay()
+  public func showConfirmationBottomSheet()
+  public func handleActionChange()
+  public func handleNoAction()
+  public func goBack()
+  @objc deinit
+}
+public protocol PaymentFailedRouterProtocol {
+  func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  func dismiss()
+  func dismissTwice()
+}
+@_hasMissingDesignatedInitializers public class PaymentFailedRouter : DOKUCheckout.PaymentFailedRouterProtocol {
+  public func showConfirmationBottomsheet(onActionButton1: (() -> Swift.Void)?, onActionButton2: (() -> Swift.Void)?)
+  public func dismiss()
+  public func dismissTwice()
+  @objc deinit
+}
+public protocol EWalletDetailViewProtocol {
+}
+public protocol ConfirmationBottomsheetRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class ConfirmationBottomsheetRouter : DOKUCheckout.ConfirmationBottomsheetRouterProtocol {
+  public static func assembleModule(title: Swift.String = "Change Payment Method", titleButton1: Swift.String = "", titleButton2: Swift.String = "", message: Swift.String = "Please select the payment method", onActionButton1: (() -> Swift.Void)? = nil, onActionButton2: (() -> Swift.Void)? = nil) -> some SwiftUI.View
+  
+  @objc deinit
+}
+public protocol EWalletListRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class EWalletListRouter : DOKUCheckout.EWalletListRouterProtocol {
+  @objc deinit
+}
+public class ConvenienceStoreListPresenter {
+  public init(view: (any DOKUCheckout.ConvenienceStoreListViewProtocol)? = nil, router: (any DOKUCheckout.ConvenienceStoreListRouterProtocol)? = nil, interactor: (any DOKUCheckout.ConvenienceStoreListInteractorProtocol)? = nil, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  @objc deinit
+}
+public class CheckoutInformationReminder {
+  public init(view: (any DOKUCheckout.CheckoutInformationReminderViewProtocol)?, router: (any DOKUCheckout.CheckoutInformationReminderRouterProtocol)?, title: Swift.String, message: Swift.String, onOkAction: (() -> Swift.Void)? = nil)
+  @objc deinit
+}
+public protocol PaymentExpiredViewProtocol {
+}
+public struct PaymentProcessResponse : Swift.Codable {
+  public let message: Swift.String?
+  public let paymentCode: Swift.String?
+  public let howToPayURL: Swift.String?
+  public let expiredDate: Swift.String?
+  public let expiredDateUTC: Swift.String?
+  public let createdDate: Swift.String?
+  public let createdDateUTC: Swift.String?
+  public let paymentInstructionIDN: [DOKUCheckout.PaymentInstruction]?
+  public let paymentInstructionEN: [DOKUCheckout.PaymentInstruction]?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct PaymentInstruction : Swift.Codable {
+  public let channel: Swift.String?
+  public let step: [Swift.String]?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public class BankTransferPresenter {
+  public init(view: (any DOKUCheckout.BankTransferViewProtocol)? = nil, router: (any DOKUCheckout.BankTransferRouterProtocol)? = nil, interactor: (any DOKUCheckout.BankTransferInteractorProtocol)? = nil, showPaymentMethodResponse: DOKUCheckout.ShowPaymentMethodResponse)
+  @objc deinit
+}
+public protocol BankTransferHowToPayRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class BankTransferHowToPayRouter : DOKUCheckout.BankTransferHowToPayRouterProtocol {
+  @objc deinit
+}
+public enum EndpointURL : Swift.String {
+  case v1Payment
+  case v2PaymentShow
+  case v2Payment
+  case redirectUrl
+  case emoneyDOKU
+  case emoneyDANA
+  case emoneySHOPEEPAY
+  case emoneyOVO
+  case emoneyLinkAja
+  case tokenization
+  case bin
+  case rsaKey
+  case h2hPayment
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public class PaymentExpiredPresenter {
+  public var view: (any DOKUCheckout.PaymentExpiredViewProtocol)?
+  public var router: (any DOKUCheckout.PaymentExpiredRouterProtocol)?
+  public init(view: (any DOKUCheckout.PaymentExpiredViewProtocol)?, router: (any DOKUCheckout.PaymentExpiredRouterProtocol)?)
+  public func actionCloseBottomsheet()
+  public func setupExpiredDate(requestTimestamp: Swift.String?)
+  @objc deinit
+}
+public class PaymentSuccessPresenter : Foundation.ObservableObject {
+  public var view: (any DOKUCheckout.PaymentSuccessViewProtocol)?
+  public var router: (any DOKUCheckout.PaymentSuccessRouterProtocol)?
+  public init(view: (any DOKUCheckout.PaymentSuccessViewProtocol)?, router: (any DOKUCheckout.PaymentSuccessRouterProtocol)?)
+  public func actionCloseBottomsheet()
+  public func showOrderDetail()
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+@_Concurrency.MainActor(unsafe) public struct DCPaymentMethodView : SwiftUI.View {
+  @_Concurrency.MainActor(unsafe) public let response: DOKUCheckout.ShowPaymentMethodResponse
+  @SwiftUI.ObservedObject @_projectedValueProperty($presenter) @_Concurrency.MainActor(unsafe) public var presenter: DOKUCheckout.CheckoutPresenter {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  @_Concurrency.MainActor(unsafe) public var $presenter: SwiftUI.ObservedObject<DOKUCheckout.CheckoutPresenter>.Wrapper {
+    get
+  }
+  @_Concurrency.MainActor(unsafe) public var body: some SwiftUI.View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s12DOKUCheckout19DCPaymentMethodViewV4bodyQrvp", 0) __
+}
+public protocol EWalletDetailWebViewProtocol {
+}
+public protocol CheckoutInteractorProtocol : AnyObject {
+  func fetchCheckout(request: DOKUCheckout.CheckoutRequest)
+  func fetchShowPaymentMethod(tokenId: Swift.String)
+  func payNow(request: Any, paymentMethodType: DOKUCheckout.PaymentMethodEnum, invoiceNumber: Swift.String)
+  func checkPaymentStatus(tokenId: Swift.String, isExistingOrder: Swift.Bool, isFromStorage: Swift.Bool)
+  func getTokenization(tokenId: Swift.String, requestId: Swift.String)
+  func deleteTokenization(tokenId: Swift.String, tokenizationId: Swift.String)
+  func getBIN(binNumber: Swift.String, tokenId: Swift.String, requestId: Swift.String)
+  func generateRSAKey(tokenId: Swift.String, invoiceNumber: Swift.String, requestId: Swift.String)
+  var config: DOKUCheckout.SDKConfig { get }
+}
+public protocol CheckPaymentStatusRouterProtocol {
+}
+public protocol AmountDetailRouterProtocol {
+}
+public protocol InformationBottomsheetRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class InformationBottomsheetRouter : DOKUCheckout.InformationBottomsheetRouterProtocol {
+  public static func assembleModule(title: Swift.String = "", message: Swift.String = "", textButton: Swift.String = "", onActionButton: (() -> Swift.Void)? = nil) -> some SwiftUI.View
+  
+  @objc deinit
+}
+public protocol PaymentFailedViewProtocol {
+}
+public class ConfirmationBottomsheetPresenter {
+  public var view: (any DOKUCheckout.ConfirmationBottomsheetViewProtocol)?
+  public var router: (any DOKUCheckout.ConfirmationBottomsheetRouterProtocol)?
+  public var onActionButton1: (() -> Swift.Void)?
+  public var onActionButton2: (() -> Swift.Void)?
+  public init(view: (any DOKUCheckout.ConfirmationBottomsheetViewProtocol)?, router: (any DOKUCheckout.ConfirmationBottomsheetRouterProtocol)?, onActionButton1: (() -> Swift.Void)? = nil, onActionButton2: (() -> Swift.Void)? = nil)
+  public func handleActionButton1()
+  public func handleActionButton2()
+  @objc deinit
+}
+public protocol ConvenienceStoreListRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class ConvenienceStoreListRouter : Foundation.ObservableObject, DOKUCheckout.ConvenienceStoreListRouterProtocol {
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public protocol ConvenienceStoreDetailViewProtocol {
+}
+public protocol BankTransferDetailViewProtocol {
+}
+public protocol EWalletDetailPresenterProtocol {
+  func onPhoneChanged(_ value: Swift.String)
+  func showHowToPay()
+  func validate() -> Swift.Bool
+}
+final public class EWalletDetailPresenter : Foundation.ObservableObject, DOKUCheckout.EWalletDetailPresenterProtocol {
+  @Combine.Published @_projectedValueProperty($phoneNumber) final public var phoneNumber: Swift.String {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $phoneNumber: Combine.Published<Swift.String>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  @Combine.Published @_projectedValueProperty($phoneError) final public var phoneError: Swift.String? {
+    get
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    set
+    @available(iOS 13.0, tvOS 13.0, watchOS 6.0, macOS 10.15, *)
+    _modify
+  }
+  final public var $phoneError: Combine.Published<Swift.String?>.Publisher {
+    get
+    @available(iOS 14.0, tvOS 14.0, watchOS 7.0, macOS 11.0, *)
+    set
+  }
+  final public let selectedWallet: Swift.String
+  public init(router: any DOKUCheckout.EWalletDetailRouterProtocol, selectedWallet: Swift.String, baseUrl: Swift.String)
+  final public func validate() -> Swift.Bool
+  final public func onPhoneChanged(_ value: Swift.String)
+  final public func showHowToPay()
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public struct CardStatusResponse : Swift.Decodable {
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol QRISPresenterProtocol {
+  var router: (any DOKUCheckout.QRISRouterProtocol)? { get set }
+  var view: (any DOKUCheckout.QRISViewProtocol)? { get set }
+  var checkoutPresenter: DOKUCheckout.CheckoutPresenter? { get set }
+  var response: DOKUCheckout.QRISPaymentResponse? { get set }
+  func showHowToPay()
+  func saveImageToGallery(image: UIKit.UIImage)
+  func showConfirmationBottomSheet()
+}
+public class QRISPresenter : DOKUCheckout.QRISPresenterProtocol {
+  public var router: (any DOKUCheckout.QRISRouterProtocol)?
+  public var view: (any DOKUCheckout.QRISViewProtocol)?
+  public var checkoutPresenter: DOKUCheckout.CheckoutPresenter?
+  public var response: DOKUCheckout.QRISPaymentResponse?
+  public init(router: (any DOKUCheckout.QRISRouterProtocol)? = nil, view: (any DOKUCheckout.QRISViewProtocol)? = nil, checkoutPresenter: DOKUCheckout.CheckoutPresenter?, response: DOKUCheckout.QRISPaymentResponse?)
+  public func showHowToPay()
+  public func saveImageToGallery(image: UIKit.UIImage)
+  public func showConfirmationBottomSheet()
+  public func handleActionChange()
+  public func handleNoAction()
+  @objc deinit
+}
+public protocol CheckoutInformationReminderRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class CheckoutInformationReminderRouter : DOKUCheckout.CheckoutInformationReminderRouterProtocol {
+  public static func assembleModule(title: Swift.String = "Reminder", message: Swift.String = "Please select the payment method", onOkAction: (() -> Swift.Void)? = nil) -> some SwiftUI.View
+  
+  @objc deinit
+}
+public struct LineItem : Swift.Codable, Swift.Identifiable {
+  public init(id: Swift.String, name: Swift.String, quantity: Swift.Int, price: Swift.Double, sku: Swift.String?, category: Swift.String?, url: Swift.String?, image_url: Swift.String?, type: Swift.String?)
+  public let id: Swift.String
+  public let name: Swift.String
+  public let quantity: Swift.Int
+  public let price: Swift.Double
+  public let sku: Swift.String?
+  public let category: Swift.String?
+  public let url: Swift.String?
+  public let image_url: Swift.String?
+  public let type: Swift.String?
+  public typealias ID = Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Order : Swift.Codable {
+  public init(amount: Swift.Double, invoice_number: Swift.String, currency: Swift.String, callback_url: Swift.String? = nil, callback_url_cancel: Swift.String? = nil, callback_url_result: Swift.String? = nil, language: Swift.String? = nil, auto_redirect: Swift.Bool? = nil, disable_retry_payment: Swift.Bool? = nil, recover_abandoned_cart: Swift.Bool? = nil, expired_recovered_cart: Swift.Int? = nil, line_items: [DOKUCheckout.LineItem]? = nil)
+  public let amount: Swift.Double
+  public let invoice_number: Swift.String
+  public let currency: Swift.String
+  public let callback_url: Swift.String?
+  public let callback_url_cancel: Swift.String?
+  public let callback_url_result: Swift.String?
+  public let language: Swift.String?
+  public let auto_redirect: Swift.Bool?
+  public let disable_retry_payment: Swift.Bool?
+  public let recover_abandoned_cart: Swift.Bool?
+  public let expired_recovered_cart: Swift.Int?
+  public let line_items: [DOKUCheckout.LineItem]?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Payment : Swift.Codable {
+  public let payment_due_date: Swift.Int
+  public let type: Swift.String?
+  public let payment_method_types: [Swift.String]?
+  public init(payment_due_date: Swift.Int, type: Swift.String? = nil, payment_method_types: [Swift.String]? = nil)
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Customer : Swift.Codable {
+  public init(id: Swift.String, name: Swift.String, last_name: Swift.String?, phone: Swift.String, email: Swift.String, address: Swift.String?, postcode: Swift.String?, state: Swift.String?, city: Swift.String?, country: Swift.String?)
+  public let id: Swift.String
+  public let name: Swift.String
+  public let last_name: Swift.String?
+  public let phone: Swift.String
+  public let email: Swift.String
+  public let address: Swift.String?
+  public let postcode: Swift.String?
+  public let state: Swift.String?
+  public let city: Swift.String?
+  public let country: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Address : Swift.Codable {
+  public init(first_name: Swift.String, last_name: Swift.String, address: Swift.String, city: Swift.String, postal_code: Swift.String, phone: Swift.String, country_code: Swift.String)
+  public let first_name: Swift.String
+  public let last_name: Swift.String
+  public let address: Swift.String
+  public let city: Swift.String
+  public let postal_code: Swift.String
+  public let phone: Swift.String
+  public let country_code: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct Origin : Swift.Codable {
+  public init(product: Swift.String?, source: Swift.String?, system: Swift.String?)
+  public let product: Swift.String?
+  public let source: Swift.String?
+  public let system: Swift.String?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct AdditionalInfo : Swift.Codable {
+  public init(allow_tenor: [Swift.Int]?, doku_wallet_notify_url: Swift.String?, override_notification_url: Swift.String?, origin: DOKUCheckout.Origin?)
+  public let allow_tenor: [Swift.Int]?
+  public let doku_wallet_notify_url: Swift.String?
+  public let override_notification_url: Swift.String?
+  public let origin: DOKUCheckout.Origin?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct CheckoutRequest : Swift.Codable {
+  public init(order: DOKUCheckout.Order, payment: DOKUCheckout.Payment, customer: DOKUCheckout.Customer, shipping_address: DOKUCheckout.Address, billing_address: DOKUCheckout.Address, additional_info: DOKUCheckout.AdditionalInfo?)
+  public let order: DOKUCheckout.Order
+  public let payment: DOKUCheckout.Payment
+  public let customer: DOKUCheckout.Customer
+  public let shipping_address: DOKUCheckout.Address
+  public let billing_address: DOKUCheckout.Address
+  public let additional_info: DOKUCheckout.AdditionalInfo?
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public protocol PaymentSuccessRouterProtocol {
+  func dismiss()
+}
+@_hasMissingDesignatedInitializers public class PaymentSuccessRouter : DOKUCheckout.PaymentSuccessRouterProtocol {
+  public func dismiss()
+  @objc deinit
+}
+public protocol BankTransferInteractorProtocol {
+}
+@_hasMissingDesignatedInitializers public class BankTransferInteractor : DOKUCheckout.BankTransferInteractorProtocol {
+  @objc deinit
+}
+public protocol ConvenienceStoreListViewProtocol {
+}
+
+public protocol PaymentPendingPresenterProtocol {
+  var view: (any DOKUCheckout.PaymentPendingViewProtocol)? { get set }
+  var router: (any DOKUCheckout.PaymentPendingRouterProtocol)? { get set }
+  func showConfirmationBottomSheet()
+}
+public class PaymentPendingPresenter : Foundation.ObservableObject, DOKUCheckout.PaymentPendingPresenterProtocol {
+  public var router: (any DOKUCheckout.PaymentPendingRouterProtocol)?
+  public var view: (any DOKUCheckout.PaymentPendingViewProtocol)?
+  public init(router: (any DOKUCheckout.PaymentPendingRouterProtocol)?, view: (any DOKUCheckout.PaymentPendingViewProtocol)?)
+  public func showConfirmationBottomSheet()
+  public func handleActionChange()
+  public func handleNoAction()
+  public func setupExpiredDate(requestTimestamp: Swift.String?)
+  public func setupCheckoutDate(requestTimestamp: Swift.String?)
+  public func showOrderDetail()
+  public func checkPaymentStatus()
+  public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
+  @objc deinit
+}
+public protocol QRISHowToPayRouterProtocol {
+}
+@_hasMissingDesignatedInitializers public class QRISHowToPayRouter : DOKUCheckout.QRISHowToPayRouterProtocol {
+  @objc deinit
+}
+public protocol QRISViewProtocol {
+}
+
+extension DOKUCheckout.Environment : Swift.Equatable {}
+extension DOKUCheckout.Environment : Swift.Hashable {}
+extension DOKUCheckout.EwalletDetailState : Swift.Hashable {}
+extension DOKUCheckout.EWalletAcquirerEnum : Swift.Equatable {}
+extension DOKUCheckout.EWalletAcquirerEnum : Swift.Hashable {}
+extension DOKUCheckout.EWalletAcquirerEnum : Swift.RawRepresentable {}
+extension DOKUCheckout.PaymentStatus : Swift.Equatable {}
+extension DOKUCheckout.PaymentStatus : Swift.Hashable {}
+extension DOKUCheckout.PaymentStatus : Swift.RawRepresentable {}
+extension DOKUCheckout.PaymentMethodEnum : Swift.Equatable {}
+extension DOKUCheckout.PaymentMethodEnum : Swift.Hashable {}
+extension DOKUCheckout.PaymentMethodEnum : Swift.RawRepresentable {}
+extension DOKUCheckout.EndpointURL : Swift.Equatable {}
+extension DOKUCheckout.EndpointURL : Swift.Hashable {}
+extension DOKUCheckout.EndpointURL : Swift.RawRepresentable {}
