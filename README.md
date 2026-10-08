@@ -1,6 +1,6 @@
 # DOKUCheckout iOS SDK
 
-DOKU Checkout SDK provides a seamless payment integration for iOS merchant applications, supporting various payment channels including **Cards**, **Virtual Accounts (Bank Transfer)**, **E-Wallet**, **QRIS**, **Convenience Stores**, and **Paylater**.
+DOKU Checkout SDK provides a seamless payment integration for iOS merchant applications, supporting various payment channels including **Cards**, **Virtual Accounts (Bank Transfer)**, **E-Wallet**, **QRIS**, and **Convenience Stores**.
 
 ## Requirements
 
@@ -367,8 +367,6 @@ struct PaymentView: View {
 | **E-Wallet** | OVO, DANA, ShopeePay, LinkAja, and more |
 | **QRIS** | QRIS standard supported across e-wallets and banks |
 | **Convenience Store** | Alfamart, Indomaret |
-| **Paylater** | Akulaku, Kredivo, and more |
-
 ## License
 
 DOKUCheckout is available under the MIT license. See the [LICENSE](LICENSE) file for more details.

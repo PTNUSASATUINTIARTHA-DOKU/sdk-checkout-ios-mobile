@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'DOKUCheckout'
-  s.version          = '1.0.0'
+  s.version          = '1.0.1'
   s.summary          = 'DOKU Checkout SDK for iOS applications.'
   s.description      = 'DOKU Checkout SDK provides a seamless payment integration for merchants, supporting various payment channels including Cards, Virtual Accounts, E-Wallet, Convenience Stores, and Paylater.'
 

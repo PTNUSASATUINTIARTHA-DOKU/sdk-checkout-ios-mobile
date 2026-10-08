@@ -49523,34 +49523,34 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/ConvenienceStore\/ConvenienceStoreHowToPay\/view\/ConvenienceStoreHowToPayView.swift",
       "kind": "StringLiteral",
       "offset": 5572,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/ConvenienceStore\/ConvenienceStoreHowToPay\/view\/ConvenienceStoreHowToPayView.swift",
       "kind": "StringLiteral",
-      "offset": 5611,
+      "offset": 5617,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/ConvenienceStore\/ConvenienceStoreHowToPay\/view\/ConvenienceStoreHowToPayView.swift",
       "kind": "IntegerLiteral",
-      "offset": 5704,
+      "offset": 5710,
+      "length": 2,
+      "value": "48"
+    },
+    {
+      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/ConvenienceStore\/ConvenienceStoreHowToPay\/view\/ConvenienceStoreHowToPayView.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5722,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/ConvenienceStore\/ConvenienceStoreHowToPay\/view\/ConvenienceStoreHowToPayView.swift",
       "kind": "IntegerLiteral",
-      "offset": 5716,
-      "length": 2,
-      "value": "16"
-    },
-    {
-      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/ConvenienceStore\/ConvenienceStoreHowToPay\/view\/ConvenienceStoreHowToPayView.swift",
-      "kind": "IntegerLiteral",
-      "offset": 5764,
+      "offset": 5770,
       "length": 2,
       "value": "12"
     },
@@ -51889,27 +51889,27 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/Loading\/LoadingView.swift",
       "kind": "StringLiteral",
       "offset": 1471,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/Loading\/LoadingView.swift",
       "kind": "StringLiteral",
-      "offset": 1510,
+      "offset": 1516,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/Loading\/LoadingView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1611,
+      "offset": 1617,
       "length": 2,
-      "value": "16"
+      "value": "48"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/Loading\/LoadingView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1623,
+      "offset": 1629,
       "length": 2,
       "value": "16"
     },
@@ -52414,153 +52414,153 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
       "offset": 2562,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
-      "offset": 2601,
+      "offset": 2607,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2694,
+      "offset": 2700,
+      "length": 2,
+      "value": "48"
+    },
+    {
+      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2712,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2706,
-      "length": 2,
-      "value": "16"
-    },
-    {
-      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2756,
+      "offset": 2762,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 2931,
+      "offset": 2937,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3030,
+      "offset": 3036,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3316,
+      "offset": 3322,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3388,
+      "offset": 3394,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
-      "offset": 3441,
+      "offset": 3447,
       "length": 9,
       "value": "\"#2C333C\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
-      "offset": 3474,
+      "offset": 3480,
       "length": 12,
       "value": "\"Qty \""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
-      "offset": 3485,
+      "offset": 3491,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3527,
+      "offset": 3533,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
-      "offset": 3580,
+      "offset": 3586,
       "length": 9,
       "value": "\"#ABB4C0\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3694,
+      "offset": 3700,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
-      "offset": 3743,
+      "offset": 3749,
       "length": 9,
       "value": "\"#545B65\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3791,
+      "offset": 3797,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3980,
+      "offset": 3986,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4099,
+      "offset": 4105,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
-      "offset": 4148,
+      "offset": 4154,
       "length": 9,
       "value": "\"#2C333C\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4251,
+      "offset": 4257,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/AmountDetail\/view\/DCAmountDetailView.swift",
       "kind": "StringLiteral",
-      "offset": 4300,
+      "offset": 4306,
       "length": 9,
       "value": "\"#545B65\""
     },
@@ -52631,62 +52631,62 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
       "kind": "StringLiteral",
       "offset": 1302,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
       "kind": "StringLiteral",
-      "offset": 1341,
+      "offset": 1347,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1434,
+      "offset": 1440,
+      "length": 2,
+      "value": "48"
+    },
+    {
+      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1452,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1446,
-      "length": 2,
-      "value": "16"
-    },
-    {
-      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
-      "kind": "IntegerLiteral",
-      "offset": 1494,
+      "offset": 1500,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1581,
+      "offset": 1587,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
       "kind": "FloatLiteral",
-      "offset": 1623,
+      "offset": 1629,
       "length": 3,
       "value": "0.1"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1637,
+      "offset": 1643,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckPaymentStatus\/view\/CheckPaymentStatusView.swift",
       "kind": "IntegerLiteral",
-      "offset": 1644,
+      "offset": 1650,
       "length": 2,
       "value": "-2"
     },
@@ -53261,34 +53261,34 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/BankTransfer\/BankTransferHowToPay\/view\/BankTransferHowToPayView.swift",
       "kind": "StringLiteral",
       "offset": 5582,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/BankTransfer\/BankTransferHowToPay\/view\/BankTransferHowToPayView.swift",
       "kind": "StringLiteral",
-      "offset": 5621,
+      "offset": 5627,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/BankTransfer\/BankTransferHowToPay\/view\/BankTransferHowToPayView.swift",
       "kind": "IntegerLiteral",
-      "offset": 5714,
+      "offset": 5720,
+      "length": 2,
+      "value": "48"
+    },
+    {
+      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/BankTransfer\/BankTransferHowToPay\/view\/BankTransferHowToPayView.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5732,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/BankTransfer\/BankTransferHowToPay\/view\/BankTransferHowToPayView.swift",
       "kind": "IntegerLiteral",
-      "offset": 5726,
-      "length": 2,
-      "value": "16"
-    },
-    {
-      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/BankTransfer\/BankTransferHowToPay\/view\/BankTransferHowToPayView.swift",
-      "kind": "IntegerLiteral",
-      "offset": 5774,
+      "offset": 5780,
       "length": 2,
       "value": "12"
     },
@@ -53772,62 +53772,62 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
       "kind": "StringLiteral",
       "offset": 4311,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
       "kind": "StringLiteral",
-      "offset": 4350,
+      "offset": 4356,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4443,
+      "offset": 4449,
+      "length": 2,
+      "value": "48"
+    },
+    {
+      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4461,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4455,
-      "length": 2,
-      "value": "16"
-    },
-    {
-      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4503,
+      "offset": 4509,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4590,
+      "offset": 4596,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
       "kind": "FloatLiteral",
-      "offset": 4632,
+      "offset": 4638,
       "length": 3,
       "value": "0.1"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4646,
+      "offset": 4652,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/CheckoutInformation\/view\/CheckoutInformationView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4653,
+      "offset": 4659,
       "length": 2,
       "value": "-2"
     },
@@ -54899,34 +54899,34 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/E-Wallet\/E-WalletHowToPay\/view\/eWalletHowToPayView.swift",
       "kind": "StringLiteral",
       "offset": 4762,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/E-Wallet\/E-WalletHowToPay\/view\/eWalletHowToPayView.swift",
       "kind": "StringLiteral",
-      "offset": 4801,
+      "offset": 4807,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/E-Wallet\/E-WalletHowToPay\/view\/eWalletHowToPayView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4894,
+      "offset": 4900,
+      "length": 2,
+      "value": "48"
+    },
+    {
+      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/E-Wallet\/E-WalletHowToPay\/view\/eWalletHowToPayView.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4912,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/E-Wallet\/E-WalletHowToPay\/view\/eWalletHowToPayView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4906,
-      "length": 2,
-      "value": "16"
-    },
-    {
-      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/E-Wallet\/E-WalletHowToPay\/view\/eWalletHowToPayView.swift",
-      "kind": "IntegerLiteral",
-      "offset": 4954,
+      "offset": 4960,
       "length": 2,
       "value": "12"
     },
@@ -55991,34 +55991,34 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/QRIS\/HowToPay\/view\/QRISHowToPayView.swift",
       "kind": "StringLiteral",
       "offset": 3484,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/QRIS\/HowToPay\/view\/QRISHowToPayView.swift",
       "kind": "StringLiteral",
-      "offset": 3523,
+      "offset": 3529,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/QRIS\/HowToPay\/view\/QRISHowToPayView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3616,
+      "offset": 3622,
+      "length": 2,
+      "value": "48"
+    },
+    {
+      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/QRIS\/HowToPay\/view\/QRISHowToPayView.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3634,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/QRIS\/HowToPay\/view\/QRISHowToPayView.swift",
       "kind": "IntegerLiteral",
-      "offset": 3628,
-      "length": 2,
-      "value": "16"
-    },
-    {
-      "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/QRIS\/HowToPay\/view\/QRISHowToPayView.swift",
-      "kind": "IntegerLiteral",
-      "offset": 3676,
+      "offset": 3682,
       "length": 2,
       "value": "12"
     },
@@ -61262,27 +61262,27 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentSuccess\/view\/PaymentSuccessView.swift",
       "kind": "StringLiteral",
       "offset": 6841,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentSuccess\/view\/PaymentSuccessView.swift",
       "kind": "StringLiteral",
-      "offset": 6880,
+      "offset": 6886,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentSuccess\/view\/PaymentSuccessView.swift",
       "kind": "IntegerLiteral",
-      "offset": 6973,
+      "offset": 6979,
       "length": 2,
-      "value": "16"
+      "value": "48"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentSuccess\/view\/PaymentSuccessView.swift",
       "kind": "IntegerLiteral",
-      "offset": 6985,
+      "offset": 6991,
       "length": 2,
       "value": "16"
     },
@@ -61990,27 +61990,27 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentPending\/view\/PaymentPendingView.swift",
       "kind": "StringLiteral",
       "offset": 8734,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentPending\/view\/PaymentPendingView.swift",
       "kind": "StringLiteral",
-      "offset": 8773,
+      "offset": 8779,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentPending\/view\/PaymentPendingView.swift",
       "kind": "IntegerLiteral",
-      "offset": 8866,
+      "offset": 8872,
       "length": 2,
-      "value": "16"
+      "value": "48"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentPending\/view\/PaymentPendingView.swift",
       "kind": "IntegerLiteral",
-      "offset": 8878,
+      "offset": 8884,
       "length": 2,
       "value": "16"
     },
@@ -65798,27 +65798,27 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentExpired\/view\/PaymentExpiredView.swift",
       "kind": "StringLiteral",
       "offset": 3916,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentExpired\/view\/PaymentExpiredView.swift",
       "kind": "StringLiteral",
-      "offset": 3955,
+      "offset": 3961,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentExpired\/view\/PaymentExpiredView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4048,
+      "offset": 4054,
       "length": 2,
-      "value": "16"
+      "value": "48"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentExpired\/view\/PaymentExpiredView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4060,
+      "offset": 4066,
       "length": 2,
       "value": "16"
     },
@@ -68675,27 +68675,27 @@
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentFailed\/view\/PaymentFailedView.swift",
       "kind": "StringLiteral",
       "offset": 3900,
-      "length": 11,
-      "value": "\"doku-icon\""
+      "length": 17,
+      "value": "\"doku-antom-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentFailed\/view\/PaymentFailedView.swift",
       "kind": "StringLiteral",
-      "offset": 3939,
+      "offset": 3945,
       "length": 23,
       "value": "\"com.doku.DOKUCheckout\""
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentFailed\/view\/PaymentFailedView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4032,
+      "offset": 4038,
       "length": 2,
-      "value": "16"
+      "value": "48"
     },
     {
       "filePath": "\/Users\/robi\/Documents\/Robi\/DOKU\/sdk-checkout-ios\/DOKUCheckout\/Module\/General\/PaymentState\/PaymentFailed\/view\/PaymentFailedView.swift",
       "kind": "IntegerLiteral",
-      "offset": 4044,
+      "offset": 4050,
       "length": 2,
       "value": "16"
     },
@@ -72524,91 +72524,98 @@
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 1665,
+      "offset": 1676,
+      "length": 17,
+      "value": "\"doku-antom-icon\""
+    },
+    {
+      "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
+      "kind": "StringLiteral",
+      "offset": 1842,
       "length": 11,
       "value": "\"doku-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 1831,
+      "offset": 2008,
       "length": 14,
       "value": "\"ewallet-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 1998,
+      "offset": 2175,
       "length": 13,
       "value": "\"failed-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 2168,
+      "offset": 2345,
       "length": 15,
       "value": "\"ibanking-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 2332,
+      "offset": 2509,
       "length": 11,
       "value": "\"info-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 2490,
+      "offset": 2667,
       "length": 10,
       "value": "\"kki-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 2657,
+      "offset": 2834,
       "length": 15,
       "value": "\"paylater-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 2827,
+      "offset": 3004,
       "length": 14,
       "value": "\"pending-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 2990,
+      "offset": 3167,
       "length": 11,
       "value": "\"qris-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 3156,
+      "offset": 3333,
       "length": 14,
       "value": "\"success-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 3319,
+      "offset": 3496,
       "length": 11,
       "value": "\"tags-icon\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 3470,
+      "offset": 3647,
       "length": 6,
       "value": "\"test\""
     },
     {
       "filePath": "\/Users\/robi\/Library\/Developer\/Xcode\/DerivedData\/DOKUCheckout-aethmbktnfnvetfqaeygsrfpcrxg\/Build\/Intermediates.noindex\/ArchiveIntermediates\/DOKUCheckout\/IntermediateBuildFilesPath\/DOKUCheckout.build\/Release-iphoneos\/DOKUCheckout.build\/DerivedSources\/GeneratedAssetSymbols.swift",
       "kind": "StringLiteral",
-      "offset": 3621,
+      "offset": 3798,
       "length": 9,
       "value": "\"va-icon\""
     }
