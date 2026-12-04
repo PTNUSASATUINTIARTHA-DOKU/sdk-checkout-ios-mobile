@@ -352,9 +352,11 @@ public protocol CardFormRouterProtocol {
   @objc deinit
 }
 public struct PaymentRequest : Swift.Codable {
-  public init(token_id: Swift.String, bank: Swift.String)
+  public init(token_id: Swift.String, bank: Swift.String, web_version: Swift.String? = nil, callback_url: Swift.String? = nil)
   public let token_id: Swift.String
   public let bank: Swift.String
+  public let web_version: Swift.String?
+  public let callback_url: Swift.String?
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
@@ -665,6 +667,7 @@ public struct QRISPaymentResponse : Swift.Codable {
   public let nmid: Swift.String?
   public let systrace: Swift.Int?
   public let accessToken: Swift.String?
+  public let deeplinkUrl: Swift.String?
   public func encode(to encoder: any Swift.Encoder) throws
   public init(from decoder: any Swift.Decoder) throws
 }
